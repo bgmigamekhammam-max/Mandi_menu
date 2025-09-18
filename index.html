@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Mandi Mahal - Menu</title>
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+  body {
+    background: #faf8f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-image: url("https://res.cloudinary.com/dom1itlkl/image/upload/v1758216095/mandi-mahal-radhakrishna-nagar-khammam-restaurants-pk8yok75ml-250_eckh5o.jpg");
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(255, 236, 179, 0.5);
+    backdrop-filter: blur(6px);
+    z-index: 0;
+  }
+  body > * {
+    position: relative;
+    z-index: 1;
+  }
+  table th, table td {
+    text-align: center;
+  }
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: black;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    border-bottom: 2px solid #facc15;
+    display: inline-block;
+    padding-bottom: 0.25rem;
+  }
+  .category-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-top: 5px;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+  }
+  .category-image:hover {
+    transform: scale(1.02);
+  }
+  .menu-header {
+    
+    color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    
+  }
+  .category-section {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  }
+</style>
+</head>
+<body class="min-h-screen flex flex-col items-center p-4">
+
+<header class="w-full max-w-4xl menu-header text-center">
+  <h1 class="text-4xl font-bold mb-2">Mandi Mahal</h1>
+  <p class="text-yellow-100 italic text-lg">Authentic Mandi & Biryani Specialties</p>
+</header>
+
+<section class="w-full max-w-4xl">
+  <div id="menu-container" class="space-y-6"></div>
+</section>
+
+<script>
+  // Menu data with flexible price keys and image URLs
+  const menuData = {
+    "Chicken Mandi": {
+      headers: ["Single","Dual","Tri","Full"],
+      items: [
+        { name: "Chicken Fry", Single:260, Dual:440, Tri:600, Full:780 },
+        { name: "Chicken Juicy", Single:300, Dual:480, Tri:620, Full:800 },
+        { name: "Chicken Faham", Single:280, Dual:480, Tri:700, Full:880 },
+        { name: "Chicken Afghani", Dual:520, Tri:680, Full:900 },
+        { name: "Brosted Chicken", Dual:550, Tri:790, Full:950 },
+        { name: "Madfoon Chicken", Dual:540, Tri:780, Full:980 },
+        { name: "Chicken Wings", Dual:560, Tri:770, Full:1000 }
+      ],
+      image: "https://res.cloudinary.com/dom1itlkl/image/upload/v1758214449/CHHICKEN-MANDI-1-scaled_elclhl.webp"
+    },
+    "Mutton Mandi": {
+      headers: ["Single","Dual","Tri","Full"],
+      items: [
+        { name: "Mutton Fry", Single:300, Dual:520, Tri:850, Full:1050 },
+        { name: "Mutton Juicy", Single:330, Dual:680, Tri:900, Full:1250 },
+        { name: "Afghani Mutton", Dual:650, Tri:840, Full:1100 },
+        { name: "Madfoon Mutton", Dual:730, Full:1150 }
+      ],
+      image: "https://res.cloudinary.com/dom1itlkl/image/upload/v1758214983/hq720_duvx1c.jpg"
+    },
+    "Fish Mandi": {
+      headers: ["Half","Full"],
+      items: [
+        { name: "Fish Fry (2-3 Pcs)", Half:650, Full:950 },
+        { name: "Grill Fish Mandi (2-3 Pcs)", Half:750, Full:1050 },
+        { name: "Fish Finger Mandi", Half:580, Full:1050 },
+        { name: "Fish Tikka Mandi", Half:550, Full:980 }
+      ],
+      image: "https://res.cloudinary.com/dom1itlkl/image/upload/v1758215308/IMG_4142_iarxai.jpg"
+    },
+    "Special Mandi": {
+      headers: ["Price"],
+      items: [
+        { name: "Bakra Full Leg Mandi (Prior Order)", Price:2000 },
+        { name: "Zurbian Mandi Full (Mutton)", Price:1500 },
+        { name: "Zurbian Mandi Half (Mutton)", Price:750 },
+        { name: "Mandi Mahal (2 Chk, 1 Mtn, 1 Fish)", Price:1000 },
+        { name: "Mandi Mahal (1 Chk, 1 Mtn, 1 Fish)", Price:850 },
+        { name: "Valentine (Chicken & Mutton)", Price:680 },
+        { name: "Valentine (Chicken & Fish)", Price:600 },
+        { name: "Valentine (Mutton & Fish)", Price:700 }
+      ],
+      image: "https://res.cloudinary.com/dom1itlkl/image/upload/v1758215486/75b211cc-5c97-4190-9f1f-595fd9039e3d-retina-large_o467xe.jpg"
+    },
+    "Paneer Mandi": {
+      headers: ["Price"],
+      items: [
+        { name: "Paneer Single", Price:220 },
+        { name: "Paneer Half", Price:440 }
+      ],
+      image: "https://res.cloudinary.com/dom1itlkl/image/upload/v1758215590/1032_1_lbxfak.jpg"
+    },
+    "Chicken Dum Biryani": {
+      headers: ["Price"],
+      items: [
+        { name: "Single", Price:160 },
+        { name: "Half", Price:280 },
+        { name: "Family", Price:500 },
+        { name: "Jumbo", Price:750 }
+      ],
+      image: "https://res.cloudinary.com/dom1itlkl/image/upload/v1758215682/hyderabadi-chicken-dum-biryani_nfhm9v.jpg"
+    },
+    "Non-Veg Starters": {
+      headers: ["Price"],
+      items: [
+        { name: "Chicken Wings", Price:150 },
+        { name: "Chicken 65", Price:200 },
+        { name: "Chicken Fingers", Price:200 },
+        { name: "Chicken Lollipops", Price:250 },
+        { name: "Chicken Manchuria", Price:230 },
+        { name: "Chicken Majestic", Price:230 },
+        { name: "Garlic Chicken", Price:230 },
+        { name: "Chilly Chicken", Price:230 },
+        { name: "Fish Fingers", Price:250 },
+        { name: "Fish Thikka", Price:250 },
+        { name: "Chilly Fish", Price:250 },
+        { name: "Loose Prawns", Price:250 },
+        { name: "Chilly Prawns", Price:250 }
+      ],
+      image: "https://res.cloudinary.com/dom1itlkl/image/upload/v1758215749/non-veg-platter_zyvhux.jpg"
+    },
+    "Veg Starters": {
+      headers: ["Price"],
+      items: [
+        { name: "Paneer Manchuria", Price:200 },
+        { name: "Paneer 65", Price:200 },
+        { name: "Chilly Paneer", Price:200 },
+        { name: "Veg Paneer", Price:200 }
+      ],
+      image: "https://res.cloudinary.com/dom1itlkl/image/upload/v1758215865/image-358_mypyta.png"
+    }
+  };
+
+  const container = document.getElementById("menu-container");
+
+  for (const category in menuData) {
+    const section = document.createElement("div");
+    section.className = "category-section";
+
+    // Title
+    const title = document.createElement("h2");
+    title.className = "section-title";
+    title.textContent = category;
+    section.appendChild(title);
+
+    // Add category image for all categories
+    if (menuData[category].image) {
+      const imgDiv = document.createElement("div");
+      imgDiv.className = "flex justify-center";
+      const img = document.createElement("img");
+      img.src = menuData[category].image;
+      img.alt = category;
+      img.className = "category-image";
+      imgDiv.appendChild(img);
+      section.appendChild(imgDiv);
+    }
+
+    // Table
+    const table = document.createElement("table");
+    table.className = "w-full border-collapse text-sm shadow-sm mt-4";
+
+    // Headers
+    const headers = menuData[category].headers;
+    const thead = document.createElement("thead");
+    let headerRow = `<tr class="bg-yellow-100 text-yellow-800"> 
+                      <th class="border border-yellow-300 p-2 text-left">Item</th>`;
+    headers.forEach(h => {
+      headerRow += `<th class="border border-yellow-300 p-2">${h}</th>`;
+    });
+    headerRow += "</tr>";
+    thead.innerHTML = headerRow;
+    table.appendChild(thead);
+
+    // Body
+    const tbody = document.createElement("tbody");
+    menuData[category].items.forEach(item => {
+      let row = `<tr>
+                  <td class="border border-yellow-300 p-2 font-medium text-gray-800">${item.name}</td>`;
+      headers.forEach(h => {
+        row += `<td class="border border-yellow-300 p-2">${item[h] || "-"}</td>`;
+      });
+      row += "</tr>";
+      tbody.innerHTML += row;
+    });
+    table.appendChild(tbody);
+
+    section.appendChild(table);
+    container.appendChild(section);
+  }
+</script>
+</body>
+</html>
